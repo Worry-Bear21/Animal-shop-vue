@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WPS</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div id="app">
+        <nav class=" px-20 shadow-lg py-5 bg-blue-700">
+            <div class="flex justify-between relative">
+                <h1 class="text-5xl font-extrabold text-white ">𝓦𝓮𝓟𝓮𝓽𝓼</h1>
+                <input type="text" placeholder="Search for pets"
+                    class=" border-2 border-blue-600 rounded-lg px-20 cursor-pointer bg-white">
+                <i class="fa-solid fa-magnifying-glass absolute left-195 mt-4 text-blue-500"></i>
+                <div class="flex gap-4">
+                    <h1 class="text-2xl text-white  font-thin"><i class="fa-regular fa-heart"></i>Wishlist</h1>
+                    <button class="border px-3 h-10 bg-blue-500 rounded-md text-white cursor-pointer">Sell now</button>
+                </div>
+            </div>
+            <div class="flex gap-10 justify-center mt-10">
+                <p @click="showHome" class="text-lg text-white font-semibold cursor-pointer hover:scale-110">Home</p>
+                <p @click="showFish" class="text-lg text-white font-semibold cursor-pointer hover:scale-110">Fish</p>
+                <p @click="showCat" class="text-lg text-white font-semibold cursor-pointer hover:scale-110">Cat</p>
+                <p @click="showDog" class="text-lg text-white font-semibold cursor-pointer hover:scale-110">Dog</p>
+                <p @click="showBird" class="text-lg text-white font-semibold cursor-pointer hover:scale-110">Bird</p>
+                <p @click="showRep" class="text-lg text-white font-semibold cursor-pointer hover:scale-110">Pet
+                    Supplies</p>
+            </div>
+        </nav>
+        <hr class="text-gray-500 text-2xl shadow-lg w-full">
+        <!-- <div class=" flex justify-center py-10">
+            <h1 class="text-blue-600 text-5xl font-extrabold">-BEST SELLERS-</h1>
+        </div> -->
+        <!-- 1st section -->
+        <div v-if="hide" class="px-20 mt-7">
+            <img class="bg-cover bg-center w-full h-120 bg-center "
+                src="https://images.pexels.com/photos/6821106/pexels-photo-6821106.jpeg" alt="">
+            <div class="justify-center flex flex-col items-center absolute left-113 bottom-25">
+                <h1 class="text-5xl font-bold text-white">PHILIPPINES FREE <br> CLASSIFIED ADS FOR PETS</h1>
+                <button class="border px-2 py-2 backdrop-blur-lg hover:bg-blue-700 rounded-md text-white w-fit mt-5 cursor-pointer hover:-translate-y-1 duration-300">Register
+                    now</button>
+            </div>
+            <!--2nd section  -->
+            <div class=" flex gap-15 justify-center">
+                <div
+                    class="max-w-sm bg-white shadow-md overflow-hidden hover:shadow-xl transition transition-shadow duration-300 mt-20">
+                    <img class="w-full h-120 object-cover relative"
+                        src="https://images.pexels.com/photos/31137715/pexels-photo-31137715.jpeg" alt="Card Image">
+                    <button
+                        class="backdrop-blur-lg hover:-translate-y-1 duration-300 mt-4 px-4 py-2 bg-transparent border border-gray-200 text-white font-semibold text-sm rounded hover:bg-blue-700 absolute top-293 cursor-pointer ">
+                        Dogs
+                    </button>
+                </div>
+
+                <div
+                    class="max-w-sm bg-white shadow-md overflow-hidden hover:shadow-xl transition transition-shadow duration-300 mt-20">
+                    <img class="w-full h-120 object-cover relative "
+                        src="https://images.pexels.com/photos/16353714/pexels-photo-16353714.jpeg" alt="Card Image">
+                    <button
+                        class="backdrop-blur-lg hover:-translate-y-1 duration-300 mt-4 px-4 py-2 bg-transparent border border-gray-200 text-white font-semibold text-sm rounded hover:bg-blue-700 absolute top-293 cursor-pointer">
+                        Cats
+                    </button>
+                </div>
+
+
+                <div
+                    class="max-w-sm bg-white shadow-md overflow-hidden hover:shadow-xl transition transition-shadow duration-300 mt-20">
+                    <img class="w-full h-120 object-cover relative "
+                        src="https://images.pexels.com/photos/31454733/pexels-photo-31454733.jpeg" alt="Card Image">
+                    <button
+                        class="backdrop-blur-lg hover:-translate-y-1 duration-300 mt-4 px-4 py-2 bg-transparent border border-gray-200 text-white font-semibold text-sm rounded hover:bg-blue-700 absolute top-293 cursor-pointer">
+                        Fish
+                    </button>
+                </div>
+            </div>
+
+            <div class="px-20 flex gap-15 justify-center">
+                <div
+                    class="max-w-sm bg-white shadow-md overflow-hidden hover:shadow-xl transition transition-shadow duration-300 mt-20">
+                    <img class="w-full h-120 object-cover relative"
+                        src="https://images.pexels.com/photos/29542812/pexels-photo-29542812.jpeg" alt="Card Image">
+                    <button
+                        class="backdrop-blur-lg hover:-translate-y-1 duration-300 mt-4 px-4 py-2 bg-transparent border border-gray-200 text-white font-semibold text-sm rounded hover:bg-blue-700 absolute top-433 cursor-pointer">
+                        Birds
+                    </button>
+                </div>
+
+                <div
+                    class="max-w-sm bg-white shadow-md overflow-hidden hover:shadow-xl transition transition-shadow duration-300 mt-20">
+                    <img class="w-full h-120 object-cover relative"
+                        src="https://images.pexels.com/photos/13918163/pexels-photo-13918163.jpeg" alt="Card Image">
+                    <button
+                        class="backdrop-blur-lg hover:-translate-y-1 duration-300 mt-4 px-4 py-2 bg-transparent border border-gray-200 text-white font-semibold text-sm rounded hover:bg-blue-700 absolute top-433 cursor-pointer">
+                        Dog Training Program
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 
+        <iframe width="100%" height="600" src="https://www.youtube.com/embed/X6gXlsf1t0U?autoplay=1&mute=1"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
+
+        <!-- fish -->
+        <div class="flex justify-center bg-gray-100 ">
+            <div class="">
+                <div class="flex justify-center text-center">
+                    <div v-if="fish" class="grid grid-cols-4 row-4 items-center mt-2 ">
+                        <div v-for="pet in pets"
+                            :class="['m-2 w-80 h-115 text-4xl gap-2 shadow-lg hover:shadow-2xl transition duration-300 ',pet.color]">
+                            <div class="flex justify-center hover:-translate-y-1 duration-300">
+                                <img :src="pet.image" alt="fish image" class="w-80 h-70">
+                            </div>
+                            <p class="text-lg text-gray-600 flex mt-2 px-2"> {{pet.name}} </p>
+                            <p class="text-lg text-blue-500 font-normal flex mt-2 px-2"> {{pet.price}} </p>
+                            <div class="flex mt-6 relative px-2">
+                                <i class="fa-solid fa-star text-lg text-yellow-500"></i>
+                                <p class="text-sm absolute left-8 ">4.6</p>
+                            </div>
+                            <div class="flex mt-2 relative px-2">
+                                <i class="fa-solid fa-location-dot text-sm"></i>
+                                <p class="font-thin text-xs absolute left-7 text-gray-500">{{pet.address}}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- cat -->
+        <div class="flex justify-center bg-gray-100 ">
+            <div class="">
+                <div class="flex justify-center text-center">
+                    <div v-if="meow" class="grid grid-cols-4 row-4 items-center mt-2">
+                        <div v-for="cat in cats"
+                            :class="['m-2 w-80 h-115 text-4xl gap-2 shadow-lg hover:shadow-2xl transition',cat.color]">
+                            <div class="flex justify-center hover:-translate-y-1 duration-300">
+                                <img :src="cat.image" alt="fish image" class="w-80 h-70">
+                            </div>
+                            <p class="text-lg text-gray-600 flex mt-2 px-2"> {{cat.name}} </p>
+                            <p class="text-lg text-blue-500 font-normal flex mt-2 px-2"> {{cat.price}} </p>
+                            <div class="flex mt-6 relative px-2">
+                                <i class="fa-solid fa-star text-lg text-yellow-500"></i>
+                                <p class="text-sm absolute left-8 ">4.6</p>
+                            </div>
+                            <div class="flex mt-2 relative px-2">
+                                <i class="fa-solid fa-location-dot text-sm"></i>
+                                <p class="font-thin text-xs absolute left-6 text-gray-500">{{cat.address}}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Dogs -->
+        <div class="flex justify-center bg-gray-100 ">
+            <div class="">
+                <div class="flex justify-center text-center">
+                    <div v-if="woof" class="grid grid-cols-4 row-4 items-center mt-2">
+                        <div v-for="dog in dogs"
+                            :class="['m-2 w-80 h-115 text-4xl gap-2 shadow-lg hover:shadow-2xl transition',dog.color]">
+                            <div class="flex justify-center hover:-translate-y-1 duration-300">
+                                <img :src="dog.image" alt="fish image" class="w-80 h-70">
+                            </div>
+                            <p class="text-lg text-gray-600 flex mt-2 px-2"> {{dog.name}} </p>
+                            <p class="text-lg text-blue-500 font-normal flex mt-2 px-2"> {{dog.price}} </p>
+                            <div class="flex mt-6 relative px-2">
+                                <i class="fa-solid fa-star text-lg text-yellow-500"></i>
+                                <p class="text-sm absolute left-8">4.6</p>
+                            </div>
+                            <div class="flex mt-2 relative px-2">
+                                <i class="fa-solid fa-location-dot text-sm"></i>
+                                <p class="font-thin text-xs absolute left-7 text-gray-500">{{dog.address}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Birds -->
+        <div class="flex justify-center bg-gray-100 ">
+            <div class="">
+                <div class="flex justify-center text-center">
+                    <div v-if="twik" class="grid grid-cols-4 row-4 items-center mt-2 ">
+                        <div v-for="bird in birds"
+                            :class="[' m-2 w-80 h-115 text-4xl gap-2 shadow-lg hover:shadow-2xl transition',bird.color]">
+                            <div class="flex justify-center hover:-translate-y-1 duration-300">
+                                <img :src="bird.image" alt="fish image" class="w-80 h-70">
+                            </div>
+                            <p class="text-lg text-gray-600 flex mt-2 px-2"> {{bird.name}} </p>
+                            <p class="text-lg text-blue-500 font-normal flex mt-2 px-2"> {{bird.price}} </p>
+                            <div class="flex mt-6 relative px-2">
+                                <i class="fa-solid fa-star text-lg text-yellow-500"></i>
+                                <p class="text-sm absolute left-8">4.6</p>
+                            </div>
+                            <div class="flex mt-2 relative px-2">
+                                <i class="fa-solid fa-location-dot text-sm"></i>
+                                <p class="font-thin text-xs absolute left-7 text-gray-500">{{bird.address}}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- reptiles -->
+        <div class="flex justify-center bg-gray-100 ">
+            <div class="">
+                <div class="flex justify-center text-center">
+                    <div v-if="reps" class="grid grid-cols-4 row-4 items-center mt-2 ">
+                        <div v-for="reptile in reptiles"
+                            :class="[' m-2 w-80 h-115 text-4xl gap-2 shadow-lg hover:shadow-2xl transition',reptile.color]">
+                            <div class="flex justify-center hover:-translate-y-1 duration-300">
+                                <img :src="reptile.image" alt="fish image" class="w-80 h-70">
+                            </div>
+                            <p class="text-lg text-gray-600 flex mt-2 px-2 justify-center"> {{reptile.name}} </p>
+                            <p class="text-lg text-blue-500 font-normal flex justify-center mt-4 px-2">
+                                {{reptile.price}} </p>
+                            <div class="flex mt-4 justify-center ">
+                                <p
+                                    class=" text-xl border bg-blue-500 px-3 cursor-pointer py-2 rounded-full text-white hover:-translate-y-1 duration-300 ">
+                                    {{reptile.address}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- arrive -->
+        <div v-if="hide" class="mt-10 px-10">
+            <h1 class="text-2xl font-bold px-13">New Arrivals</h1>
+            <p class="text-gray-500 px-13">Last added products</p>
+            <div>
+                <div class="flex justify-center">
+                    <div class="">
+                        <div class="flex justify-center text-center ">
+                            <div class="grid grid-cols-4 row-4 items-center mt-2 ">
+                                <div v-for="arrive in arrives"
+                                    :class="['m-2 w-80 h-120 text-4xl gap-2 hover:shadow-2xl transition',arrive.color]">
+                                    <div class="flex justify-center ">
+                                        <img :src="arrive.image" alt="fish image"
+                                            class="w-80 h-70 hover:-translate-y-1 duration-300">
+                                    </div>
+                                    <p class="text-lg text-gray-600 flex mt-2 px-2"> {{arrive.name}} </p>
+                                    <p class="text-lg text-blue-500 font-normal flex mt-2 px-2"> {{arrive.price}} </p>
+                                    <div class="flex mt-3 relative px-2 justify-between">
+                                        <div>
+                                            <i class="fa-solid fa-star text-lg text-yellow-500"></i>
+                                            <i class="fa-solid fa-star text-lg text-yellow-500"></i>
+                                            <i class="fa-solid fa-star text-lg text-yellow-500"></i>
+                                            <i class="fa-solid fa-star text-lg text-yellow-500"></i>
+                                            <i class="fa-solid fa-star text-lg text-yellow-500"></i>
+                                        </div>
+                                        <i class="fa-regular fa-heart text-sm text-gray-500 absolute left-73 top-5"></i>
+                                    </div>
+                                    <div class="flex mt-2 relative px-2">
+                                        <i class="fa-solid fa-location-dot text-sm"></i>
+                                        <p class="font-thin text-xs absolute left-6 text-gray-500">{{arrive.address}}
+                                        </p>
+                                    </div>
+                                    <button
+                                        class="text-xl border w-full bg-blue-500 text-white py-1 cursor-pointer hover:-translate-y-1 duration-300">{{arrive.option}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr class="mt-10">
+        <!-- footer -->
+        <div class=" p-4 text-white h-70 px-10 items-center mt-20 bg-blue-700 flex">
+            <div class="flex justify-between w-200">
+                <div class="">
+                    <h1 class=" text-3xl font-semibold mt-10 transform-3d text-white">Company Info</h1>
+                    <div class="font-thin mt-4">
+                        <h1>About WePets</h1>
+                        <h1>Sustainability</h1>
+                        <h1>Career</h1>
+                    </div>
+                </div>
+                <div>
+                    <h1 class=" text-3xl font-semibold mt-10 transform-3d text-white">Help & Support</h1>
+                    <div class="font-thin mt-4">
+                        <h1>Shipping Info</h1>
+                        <h1>Returns</h1>
+                        <h1>Refund</h1>
+                        <h1>How To Order</h1>
+                        <h1>How To Order</h1>
+                        <h1>Size Guide</h1>
+                    </div>
+                </div>
+                <div>
+                    <h1 class=" text-3xl font-semibold mt-10 transform-3d text-white">Customer Care</h1>
+                    <div class="font-thin mt-4">
+                        <h1>Payment Method</h1>
+                        <h1>Bonus Point</h1>
+                        <h1>Contact Us</h1>
+                        <h1>WePet VIP</h1>
+                        <h1>WePet Affiliate</h1>
+                        <h1>FAQ</h1>
+                    </div>
+                </div>
+            </div>
+            <div class=" px-10 ml-50">
+                <h1 class=" text-3xl font-semibold transform-3d mb-22 text-white">Find us on</h1>
+                <div class="flex mt-5 gap-2">
+                    <i class=" text-3xl fa-brands text-pink-500 fa-instagram"></i>
+                    <i class=" text-3xl fa-brands text-white fa-facebook"></i>
+                    <i class=" text-3xl fa-brands text-red-600 fa-youtube"></i>
+                    <i class=" text-3xl fa-brands text-white fa-telegram"></i>
+                    <i class=" text-3xl fa-brands text-red-600 fa-pinterest"></i>
+                    <i class=" text-3xl fa-brands text-gray-300 fa-apple"></i>
+                    <i class=" text-3xl fa-brands text-green-600 fa-android"></i>
+                    <i class=" text-3xl fa-brands text-blue-200 fa-twitter"></i>
+                    <i class=" text-3xl fa-brands text-white fa-linkedin-in"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mt-10 text-white">
+        <hr class="text-black">
+        <div class="flex justify-between mt-10 text-blue-500">
+            <h1>© 2024, All Rights Reserved</h1>
+            <h1>Licenses</h1>
+        </div>
+    </div>
+    </div>
+
+
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    pets: [
+                        pet1 = {
+                            image: 'https://tse1.mm.bing.net/th/id/OIP.09xAbFJBrynawDUZ5ecivAHaFj?rs=1&pid=ImgDetMain&o=7&rm=3',
+                            name: 'Guppy Fish/Poecilia reticulata',
+                            price: '₱100.00',
+                            color: 'bg-white',
+                            address: 'Tagum City,Davao',
+                            option: 'Choose Option'
+
+
+                        },
+                        pet2 = {
+                            image: 'https://articles.hepper.com/wp-content/uploads/2022/09/Molly.webp',
+                            name: 'Molly Fish/Poecilia sphenops',
+                            price: '₱150.00',
+                            color: 'bg-white',
+                            address: 'Magugpo West,Tagum',
+                            option: 'Choose Option'
+
+
+                        }, pet3 = {
+                            image: 'https://www.liveaquaria.com/cdn/shop/files/lg-86411_Male_20McCosker_s_20Flasher_20Wrasse.jpg?v=1771033032&width=360',
+                            name: 'Swordtail Fish/Xiphophorus hellerii',
+                            price: '₱100.00',
+                            color: 'bg-white',
+                            address: 'Magtaya Branch,Tagum'
+
+
+                        }, pet4 = {
+                            image: 'https://articles.hepper.com/wp-content/uploads/2022/09/dumbo-halfmoon-betta-in-aquarium_panpilai-paipa-Shutterstock.webp',
+                            name: 'Fighting Fish/Betta splendens',
+                            price: '₱130.00',
+                            color: 'bg-white',
+                            address: 'Huyong-Huyong,Carmen'
+
+
+                        }, pet5 = {
+                            image: 'https://articles.hepper.com/wp-content/uploads/2022/09/Red-Neon-tetra-fish_Grigorev-Mikahail_shutterstock.webp',
+                            name: 'Cardinal tetra/Paracheirodon',
+                            price: '₱115.00',
+                            color: 'bg-white',
+                            address: 'San Isidro,Tagum'
+
+
+                        }, pet6 = {
+                            image: 'https://articles.hepper.com/wp-content/uploads/2022/09/danio-zebrafish_topimages_shutterstock.webp',
+                            name: 'Zebra Fish/Danio rerio',
+                            price: '₱110.00',
+                            color: 'bg-white',
+                            address: 'Kanto Maa,Davao'
+
+
+                        }, pet7 = {
+                            image: 'https://articles.hepper.com/wp-content/uploads/2022/09/Plecostomus-Fish.webp',
+                            name: 'Plecostomus/Hypostomus',
+                            price: '₱20.00',
+                            color: 'bg-white',
+                            address: 'Cuambogan,Tagum',
+
+
+                        }, pet8 = {
+                            image: 'https://articles.hepper.com/wp-content/uploads/2022/09/Platy-1.webp',
+                            name: 'Platy Fish/Xiphophorus maculatus',
+                            price: '₱95.00',
+                            color: 'bg-white',
+                            address: 'Boulevard,Davao',
+
+
+                        }, pet9 = {
+                            image: 'https://articles.hepper.com/wp-content/uploads/2022/09/Rosy-Barb_shutterstock_Grigorev-Mikhail.webp',
+                            name: 'Rosy Barb/Pethia conchonius',
+                            price: '₱170.00',
+                            color: 'bg-white',
+                            address: 'Magsaysay,Davao',
+
+
+                        }, pet10 = {
+                            image: 'https://articles.hepper.com/wp-content/uploads/2022/09/tiger-barb_Arunee-Rodloy_shutterstock.webp',
+                            name: 'Tiger Barb/Puntius tetrazona',
+                            price: '₱100.00',
+                            color: 'bg-white',
+                            address: 'Buhangin,Davao',
+
+
+                        }, pet11 = {
+                            image: 'https://articles.hepper.com/wp-content/uploads/2022/09/Pearl-gourami_shutterstock_NERYXCOM.webp',
+                            name: 'Pearl Gourami/Trichopodus leerii',
+                            price: '₱2.00',
+                            color: 'bg-white',
+                            address: 'Kilid-kilid,Tagum'
+
+
+                        }, pet12 = {
+                            image: 'https://articles.hepper.com/wp-content/uploads/2022/09/marbled-angelfish_Julian-Popov_Shutterstock.webp',
+                            name: 'Angel Fish/Pterophyllum',
+                            price: '₱250.00',
+                            color: 'bg-white',
+                            address: 'SM lanang,Davao'
+
+
+                        }, pet13 = {
+                            image: 'https://articles.hepper.com/wp-content/uploads/2022/09/Jack-Dempsey_shutterstock_Karel-Zahradka.webp',
+                            name: 'Jack Dempsey Cichlid/ octofasciata',
+                            price: '₱145.00',
+                            color: 'bg-white',
+                            address: 'UM Bolton,Davao'
+
+
+                        }, pet14 = {
+                            image: 'https://www.liveaquaria.com/cdn/shop/files/lg_72329_Royal_Gramma_Basslet_4db86cfa-82bf-46e4-b770-15b01072309e.jpg?v=1771032799&width=360',
+                            name: 'Silver Dollar/Eucalyptus cinerea',
+                            price: '₱235.00',
+                            color: 'bg-white',
+                            address: 'Unitop,Tagum'
+
+                        }, pet15 = {
+                            image: 'https://articles.hepper.com/wp-content/uploads/2022/09/Glass-Catfish.webp',
+                            name: 'Glass Cat/Kryptopterus vitreolus',
+                            price: '₱510.00',
+                            color: 'bg-white',
+                            address: 'Florida,Kapalong'
+
+                        }, pet16 = {
+                            image: 'https://articles.hepper.com/wp-content/uploads/2022/09/rsz_shutterstock_1645988077.webp',
+                            name: 'Oscar/Astronotus ocellatus',
+                            price: '₱195.00',
+                            color: 'bg-white',
+                            address: 'Simong,Kapalong'
+
+
+                        }
+                    ],
+                    arrives: [
+                        pet1 = {
+                            image: 'https://www.liveaquaria.com/cdn/shop/files/lg_89421_Red_Mandarin.jpg?v=1771032923&width=360',
+                            name: 'Red Mandarin/splendidus)',
+                            price: '₱21,650.00 PHP',
+                            color: 'bg-white',
+                            address: 'Tagum City,Davao',
+                            option: 'Choose Option'
+
+
+                        },
+                        pet2 = {
+                            image: 'https://www.liveaquaria.com/cdn/shop/files/lg80645DisparAnthias_bfb01972-d04f-47b4-aa60-158e5bd53b15.jpg?v=1771032931&width=990',
+                            name: 'Dispar Anthias/(Pseudanthias dispar)',
+                            price: '₱21,950.00 PHP',
+                            color: 'bg-white',
+                            address: 'Magugpo West,Tagum',
+                            option: 'Choose Option'
+
+
+                        }, pet3 = {
+                            image: 'https://www.liveaquaria.com/cdn/shop/files/lg_80652_Blue_Reef_Chromis.jpg?v=1771032806&width=990',
+                            name: 'Blue Reef Chromis/(Chromis cyaneus)',
+                            price: '₱21,400.00 PHP',
+                            color: 'bg-white',
+                            address: 'Magtaya Branch,Tagum',
+                            option: 'Choose Option'
+
+
+                        }, pet4 = {
+                            image: 'https://www.liveaquaria.com/cdn/shop/files/lg-black-ice-a.jpg?v=1771033143&width=990',
+                            name: 'Captive-Bred Black/Ice Clownfish',
+                            price: '₱14,863.00 PHP',
+                            color: 'bg-white',
+                            address: 'Huyong-Huyong,Carmen',
+                            option: 'Choose Option'
+
+
+                        }, pet5 = {
+                            image: 'https://www.dogster.com/wp-content/uploads/2021/03/Siberian-Husky-standing-outdoors_BARBARA808_Pixabay.jpg',
+                            name: 'Husky Japanese/Canis Lupus',
+                            price: '₱10,215.00 PHP',
+                            color: 'bg-white',
+                            address: 'San Isidro,Tagum',
+                            option: 'Choose Option'
+
+
+                        }, pet6 = {
+                            image: 'https://www.dogster.com/wp-content/uploads/2024/08/four-labrador-retriever-dogs-in-the-grass_fotorince-Shutterstock.jpg',
+                            name: 'Labrador Retriver/Lupus',
+                            price: '₱12,210.00 PHP',
+                            color: 'bg-white',
+                            address: 'Kanto Maa,Davao',
+                            option: 'Choose Option'
+
+
+                        }, pet7 = {
+                            image: 'https://www.dogster.com/wp-content/uploads/2024/08/german-shepherd-walking-outdoor.jpg',
+                            name: 'German Shepherd/Hypostomus',
+                            price: '₱18,100.00 PHP',
+                            color: 'bg-white',
+                            address: 'Cuambogan,Tagum',
+                            option: 'Choose Option'
+
+
+                        }, pet8 = {
+                            image: 'https://www.dogster.com/wp-content/uploads/2024/08/Australian-Shepherd-Dog.jpg',
+                            name: 'Australian Shepherd/Xiphophorus',
+                            price: '₱19,125.00 PHP',
+                            color: 'bg-white',
+                            address: 'Boulevard,Davao',
+                            option: 'Choose Option'
+
+
+                        }, pet9 = {
+                            image: 'https://www.catster.com/wp-content/uploads/2023/11/two-american-curl-cats-in-the-studio_Vasiliy-Khimenko-Shutterstock.jpg.webp',
+                            name: 'American Curl/Pethia conchonius',
+                            price: '₱14,470.00 PHP',
+                            color: 'bg-white',
+                            address: 'Magsaysay,Davao',
+                            option: 'Choose Option'
+
+
+                        }, pet10 = {
+                            image: 'https://www.catster.com/wp-content/uploads/2023/11/Portrait-of-a-balinese-cat__A__B_Shutterstock.jpg.webp',
+                            name: 'Balinese/Puntius tetrazona',
+                            price: '₱15,600.00',
+                            color: 'bg-white',
+                            address: 'Buhangin,Davao',
+                            option: 'Choose Option'
+
+
+
+                        }, pet11 = {
+                            image: 'https://www.catster.com/wp-content/uploads/2023/11/Exotic-shorthair-cat.-beautiful-cat-in-a-box_Ewa-Studio_Shutterstock.jpg.webp',
+                            name: 'Exotic Shorthair/Trichopodus leerii',
+                            price: '₱21,100.00 PHP',
+                            color: 'bg-white',
+                            address: 'Kilid-kilid,Tagum',
+                            option: 'Choose Option'
+
+
+                        }, pet12 = {
+                            image: 'https://www.catster.com/wp-content/uploads/2023/11/Young-Norwegian-forest-cat-male-standing-in-a-garden_Elisa-Putti_Shutterstock.jpg.webp',
+                            name: 'Norwegian Forest Cat/Pterophyllum',
+                            price: '₱21,250.00 PHP',
+                            color: 'bg-white',
+                            address: 'SM lanang,Davao',
+                            option: 'Choose Option'
+
+
+                        }, pet13 = {
+                            image: 'https://animalvivid.com/wp-content/uploads/2023/01/Nicobar-Pigeon-Caloenas-Nicobarica--768x512.jpg',
+                            name: 'Nicobar Pigeon/Nicobarica ',
+                            price: '₱11,845.00 PHP',
+                            color: 'bg-white',
+                            address: 'UM Bolton,Davao',
+                            option: 'Choose Option'
+
+
+                        }, pet14 = {
+                            image: 'https://animalvivid.com/wp-content/uploads/2023/01/Scarlet-Macaws-Scarlet-Macaw-768x512.jpg',
+                            name: 'Scarlet Macaw/Eucalyptus cinerea',
+                            price: '₱2,535.00 PHP',
+                            color: 'bg-white',
+                            address: 'Unitop,Tagum',
+                            option: 'Choose Option'
+
+                        }, pet15 = {
+                            image: 'https://animalvivid.com/wp-content/uploads/2023/01/Golden-Pheasant-Golden-Pheasant-768x512.jpg',
+                            name: 'Golden Pheasant/Kryptopterus',
+                            price: '₱5,100.00 PHP',
+                            color: 'bg-white',
+                            address: 'Florida,Kapalong',
+                            option: 'Choose Option'
+
+                        }, pet16 = {
+                            image: 'https://animalvivid.com/wp-content/uploads/2023/01/Wood-Duck-Aix-sponsa-768x512.jpg',
+                            name: 'Oscar/Astronotus ocellatus',
+                            price: '₱10,195.00 PHP',
+                            color: 'bg-white',
+                            address: 'Simong,Kapalong',
+                            option: 'Choose Option'
+
+
+                        }
+                    ],
+                    fish: false,
+
+                    cats: [
+                        pet1 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210325/202504202403Beautiful-cat-Abyssinian.jpg',
+                            name: 'Abyssinian/Felis catus',
+                            price: '₱1500.00',
+                            color: 'bg-white',
+                            address: 'San Fernando,Ansuncion'
+
+
+                        },
+                        pet2 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210329/202504202403beautiful-cats-american-shorthair.jpg',
+                            name: 'American Shorthair/Felis catus',
+                            price: '₱1750.00',
+                            color: 'bg-white',
+                            address: 'Mintal,Davao city'
+
+
+                        }, pet3 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210332/202504202403beautiful-cat-bengal.jpg',
+                            name: 'Bengal/Prionailurus bengalensis',
+                            price: '₱570.00',
+                            color: 'bg-white',
+                            address: 'Magtaya Branch,Tagum'
+
+
+                        }, pet4 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210331/202504202404beautiful-cats-birman-breed.jpg',
+                            name: 'Birman cat/Felis catus',
+                            price: '₱1130.00',
+                            color: 'bg-white',
+                            address: 'Huyong-Huyong,Carmen'
+
+
+                        }, pet5 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210332/202504202404beautiful-cats-British-Shorthair.jpg',
+                            name: 'British Shorthair/Felis catus',
+                            price: '₱1115.00',
+                            color: 'bg-white',
+                            address: 'San Isidro,Tagum'
+
+
+                        }, pet6 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210332/202504202404Beautiful-cats-burmese.jpg',
+                            name: 'Burmese cat/Felis catus',
+                            price: '₱1110.00',
+                            color: 'bg-white',
+                            address: 'Kanto Maa,Davao'
+
+
+                        }, pet7 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210330/202504202404beautiful-cats-devon-rex.jpg',
+                            name: 'Devon Rex/Felis catus',
+                            price: '₱2120.00',
+                            color: 'bg-white',
+                            address: 'Cuambogan,Tagum',
+
+
+                        }, pet8 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210329/202504202404beautiful-cats-European-Burmese.jpg',
+                            name: 'European Burmese/Felis catus',
+                            price: '₱1195.00',
+                            color: 'bg-white',
+                            address: 'Boulevard,Davao',
+
+
+                        }, pet9 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210329/202504202404beautiful-cats-persian-cat-breed.jpg',
+                            name: 'Persian cat/Felis catus',
+                            price: '₱2270.00',
+                            color: 'bg-white',
+                            address: 'Magsaysay,Davao',
+
+
+                        }, pet10 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210330/202504202404beautiful-cats-exotic-cat-breed.jpg',
+                            name: 'Exotic cat/Felis catus',
+                            price: '₱1200.00',
+                            color: 'bg-white',
+                            address: 'Buhangin,Davao',
+
+
+                        }, pet11 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210329/202504202404beautiful-cats-maine-coon.jpg',
+                            name: 'Maine Coon Cat/Felis catus',
+                            price: '₱1200.00',
+                            color: 'bg-white',
+                            address: 'Kilid-kilid,Tagum'
+
+
+                        }, pet12 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210331/202504202404beautiful-cats-siamese-cat-breed.jpg',
+                            name: 'Siamese/Felis catus',
+                            price: '₱2150.00',
+                            color: 'bg-white',
+                            address: 'SM lanang,Davao'
+
+
+                        }, pet13 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210329/202504202404beautiful-cats-oriental-cat-breeds.jpg',
+                            name: 'Oriental/ Felis catus',
+                            price: '₱2145.00',
+                            color: 'bg-white',
+                            address: 'UM Bolton,Davao'
+
+
+                        }, pet14 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210326/202504202404beautiful-cats-ragdoll.jpg',
+                            name: 'Ragdoll/Felis catus',
+                            price: '₱1235.00',
+                            color: 'bg-white',
+                            address: 'Unitop,Tagum'
+
+                        }, pet15 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210329/202504202404beautiful-cats-russian-blue.jpg',
+                            name: 'Russian Blue/Felis catus',
+                            price: '₱2210.00',
+                            color: 'bg-white',
+                            address: 'Florida,Kapalong'
+
+                        }, pet16 = {
+                            image: 'https://pet-health-content-media.chewy.com/wp-content/uploads/2025/04/16210328/202504202404beautiful-cats-egyptian-mau.jpg',
+                            name: 'Egyptian Mau/Astronotus ocellatus',
+                            price: '₱1295.00',
+                            color: 'bg-white',
+                            address: 'Simong,Kapalong'
+
+
+                        }],
+                    meow: false,
+                    hide: true,
+                    dogs: [
+                        pet1 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/2-1.png',
+                            name: 'Samoyed/Canis Lupus',
+                            price: '₱6500.00',
+                            color: 'bg-white',
+                            address: 'San Fernando,Ansuncion'
+
+
+                        },
+                        pet2 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/1-1.png',
+                            name: 'Afghan Hound /Canis Lupus',
+                            price: '₱5750.00',
+                            color: 'bg-white',
+                            address: 'Mintal,Davao city'
+
+
+                        }, pet3 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/3-1.png',
+                            name: 'Siberian Husky/Canis Lupus',
+                            price: '₱5570.00',
+                            color: 'bg-white',
+                            address: 'Magtaya Branch,Tagum'
+
+
+                        }, pet4 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/6-1.png',
+                            name: 'Shiba Inu/Canis Lupus',
+                            price: '₱7130.00',
+                            color: 'bg-white',
+                            address: 'Huyong-Huyong,Carmen'
+
+
+                        }, pet5 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/11-1.png',
+                            name: 'Saluki/Canis lupus',
+                            price: '₱4515.00',
+                            color: 'bg-white',
+                            address: 'San Isidro,Tagum'
+
+
+                        }, pet6 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/13-1.png',
+                            name: 'Poodle /Canis Lupus',
+                            price: '₱1110.00',
+                            color: 'bg-white',
+                            address: 'Kanto Maa,Davao'
+
+
+                        }, pet7 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/14-1.png',
+                            name: 'Chow Chow /Canis Lupus',
+                            price: '₱5120.00',
+                            color: 'bg-white',
+                            address: 'Cuambogan,Tagum',
+
+
+                        }, pet8 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/16-1.png',
+                            name: 'Shetland Sheepdog /Ccanis Lupus',
+                            price: '₱8195.00',
+                            color: 'bg-white',
+                            address: 'Boulevard,Davao',
+
+
+                        }, pet9 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/18-1.png',
+                            name: 'Australian Shepherd /Canis Lupus',
+                            price: '₱8270.00',
+                            color: 'bg-white',
+                            address: 'Magsaysay,Davao',
+
+
+                        }, pet10 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/19-1.png',
+                            name: 'Border Collie/Canis Lupus',
+                            price: '₱7200.00',
+                            color: 'bg-white',
+                            address: 'Buhangin,Davao',
+
+
+                        }, pet11 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/47-1.png',
+                            name: 'Yorkshire Terrier/Canis Lupus',
+                            price: '₱7200.00',
+                            color: 'bg-white',
+                            address: 'Kilid-kilid,Tagum'
+
+
+                        }, pet12 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/24-1.png',
+                            name: 'Maltese/Canis Lupus',
+                            price: '₱3150.00',
+                            color: 'bg-white',
+                            address: 'SM lanang,Davao'
+
+
+                        }, pet13 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/25-1.png',
+                            name: 'Papillon/Canis Lupus',
+                            price: '₱4145.00',
+                            color: 'bg-white',
+                            address: 'UM Bolton,Davao'
+
+
+                        }, pet14 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/27-1.png',
+                            name: 'Beagle/Canis Lupus',
+                            price: '₱3235.00',
+                            color: 'bg-white',
+                            address: 'Unitop,Tagum'
+
+                        }, pet15 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/30-1.png',
+                            name: 'Weimaraner/Canis Lupus',
+                            price: '₱3210.00',
+                            color: 'bg-white',
+                            address: 'Florida,Kapalong'
+
+                        }, pet16 = {
+                            image: 'https://driveralley.com/wp-content/uploads/2025/10/41-1.png',
+                            name: 'Pharaoh Hound/Canis Lupus',
+                            price: '₱5295.00',
+                            color: 'bg-white',
+                            address: 'Simong,Kapalong'
+
+
+                        }],
+                    woof: false,
+                    birds: [
+                        pet1 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Resplendent-Quetzal-3.jpg',
+                            name: 'Resplendent Quetzal/Mocinno',
+                            price: '₱3500.00',
+                            color: 'bg-white',
+                            address: 'San Fernando,Ansuncion'
+
+
+                        },
+                        pet2 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Mandarin-Duck-1.webp',
+                            name: 'Mandarin Duck/galericulata',
+                            price: '₱2750.00',
+                            color: 'bg-white',
+                            address: 'Mintal,Davao city'
+
+
+                        }, pet3 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Peacock-3.jpg',
+                            name: 'Peacock/Genus Pavo',
+                            price: '₱2170.00',
+                            color: 'bg-white',
+                            address: 'Magtaya Branch,Tagum'
+
+
+                        }, pet4 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Rainbow-Lorikeet-3.jpg',
+                            name: 'Rainbow Lorikeet/Moluccanus',
+                            price: '₱2130.00',
+                            color: 'bg-white',
+                            address: 'Huyong-Huyong,Carmen'
+
+
+                        }, pet5 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Flamingo-1.jpg',
+                            name: 'Flamingo/Phoenicopteridae',
+                            price: '₱2515.00',
+                            color: 'bg-white',
+                            address: 'San Isidro,Tagum'
+
+
+                        }, pet6 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Lilac-Breasted-Roller-3.jpg',
+                            name: 'Lilac-Breasted Roller/Coracias',
+                            price: '₱1110.00',
+                            color: 'bg-white',
+                            address: 'Kanto Maa,Davao'
+
+
+                        }, pet7 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Wilsons-Bird-of-Paradise-1.jpg',
+                            name: 'Wilson’s Bird/Diphyllodes',
+                            price: '₱3120.00',
+                            color: 'bg-white',
+                            address: 'Cuambogan,Tagum',
+
+
+                        }, pet8 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Hyacinth-Macaw-1.jpg',
+                            name: 'Hyacinth Macaw/Anodorhynchus',
+                            price: '₱6195.00',
+                            color: 'bg-white',
+                            address: 'Boulevard,Davao',
+
+
+                        }, pet9 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Keel-Billed-Toucan-3.jpg',
+                            name: 'Keel-Billed Toucan/Ramphastos',
+                            price: '₱2270.00',
+                            color: 'bg-white',
+                            address: 'Magsaysay,Davao',
+
+
+                        }, pet10 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Red-Crested-Turaco-1.jpg',
+                            name: 'Red-Crested Turaco/Tauraco',
+                            price: '₱2200.00',
+                            color: 'bg-white',
+                            address: 'Buhangin,Davao',
+
+
+                        }, pet11 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Atlantic-Puffin-5.jpg',
+                            name: 'Atlantic Puffin/Fratercula',
+                            price: '₱3200.00',
+                            color: 'bg-white',
+                            address: 'Kilid-kilid,Tagum'
+
+
+                        }, pet12 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Blue-Jay-3.jpg',
+                            name: 'Blue Jay/Cyanocitta',
+                            price: '₱3150.00',
+                            color: 'bg-white',
+                            address: 'SM lanang,Davao'
+
+
+                        }, pet13 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Hooded-Pitohui-1.jpg',
+                            name: 'Hooded Pitohui/dichrous',
+                            price: '₱3145.00',
+                            color: 'bg-white',
+                            address: 'UM Bolton,Davao'
+
+
+                        }, pet14 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Andean-Cock-of-the-Rock-1.jpg',
+                            name: 'Andean Rock/Rupicola',
+                            price: '₱1235.00',
+                            color: 'bg-white',
+                            address: 'Unitop,Tagum'
+
+                        }, pet15 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Magnificent-Frigatebird-3.jpg',
+                            name: 'Magnificent Frigatebird/Fregata',
+                            price: '₱3210.00',
+                            color: 'bg-white',
+                            address: 'Florida,Kapalong'
+
+                        }, pet16 = {
+                            image: 'https://exploringanimals.com/wp-content/uploads/2025/02/Kea-1.jpg',
+                            name: 'Kea/Nestor notabilis',
+                            price: '₱5295.00',
+                            color: 'bg-white',
+                            address: 'Simong,Kapalong'
+                        }],
+                    twik: false,
+                    reptiles: [
+                        pet1 = {
+                            image: 'https://petsup.ph/cdn/shop/files/slide_1_7156348d-34f8-443a-8a67-d6fbf6f46056.png?v=1733815755&width=360',
+                            name: 'Petsup Chicken Liver Freeze-Dried Meat Pet Treats 30g',
+                            price: '₱3500.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+
+                        },
+                        pet2 = {
+                            image: 'https://petsup.ph/cdn/shop/files/cover1_57ab3f32-5757-48d7-acfa-119c8ac0c613.png?v=1738667084&width=360',
+                            name: 'Petsup All Meat Shreddy 170g Can Dog Wet Food Real',
+                            price: '₱2750.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+
+                        }, pet3 = {
+                            image: 'https://petsup.ph/cdn/shop/files/SLIDE_1_c693ba33-f971-409f-a158-940386098aa2.png?v=1775437487&width=360',
+                            name: 'Petsup Pet Sausage 30pcs x 15g Cat and Dog Treats',
+                            price: '₱2170.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+
+                        }, pet4 = {
+                            image: 'https://petsup.ph/cdn/shop/files/COVER1.jpg?v=1738755249&width=360',
+                            name: 'Petsup Fast-Absorbent Magic Pee Pads 50pcs',
+                            price: '₱2130.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+
+                        }, pet5 = {
+                            image: 'https://petsup.ph/cdn/shop/files/deo2-01.jpg?v=1707706543&width=360',
+                            name: 'Petsup Bio-Enzymatic Pet Deodorizer Spray 500mL',
+                            price: '₱200.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+
+                        }, pet6 = {
+                            image: 'https://petsup.ph/cdn/shop/files/Petsupcover_a4a294bb-e59c-456d-85b4-0930c13a3615.png?v=1761208407&width=360',
+                            name: 'Petsup Freeze Dried Feast 400g Dog Cat Treats Natural Healthy Premium ',
+                            price: '₱1110.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+
+                        }, pet7 = {
+                            image: 'https://petsup.ph/cdn/shop/files/Detail__7.png?v=1739499594&width=360',
+                            name: 'Petsup No-Rinse Cleansing Mousse 200mL',
+                            price: '₱3120.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+
+                        }, pet8 = {
+                            image: 'https://petsup.ph/cdn/shop/files/1_82cd5615-2f44-4154-992d-ee0d0fed0704.jpg?v=1739417976&width=360',
+                            name: 'Petsup Pet Silicone Spoon Multi-function Can Spoon Design',
+                            price: '₱6195.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+
+                        }, pet9 = {
+                            image: 'https://petsup.ph/cdn/shop/files/DETAIL_1.png?v=1739500040&width=360',
+                            name: 'Petsup Pet Spray Inducer for Dog Potty 120 ML',
+                            price: '₱2270.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+
+                        }, pet10 = {
+                            image: 'https://petsup.ph/cdn/shop/files/1_d171cbf9-4ba8-4a89-a76d-1701a8d0dfff.jpg?v=1739422590&width=360',
+                            name: 'Petsup Automatic Silent Water Capacity for Cats and Dogs',
+                            price: '₱220.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+
+                        }, pet11 = {
+                            image: 'https://petsup.ph/cdn/shop/files/P194-Pink-2.png?v=1687938589&width=360',
+                            name: 'Petsup Stainless Steel Bowl with Non-Slip Plastic Holder (Pink)',
+                            price: '₱320.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+
+                        }, pet12 = {
+                            image: 'https://petshop.ph/cdn/shop/files/pet1.jpg?v=1689846806&width=360',
+                            name: 'Ocean Free XO Ever Red Enhance Strong Redness Development 100g',
+                            price: '₱50.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+
+                        }, pet13 = {
+                            image: 'https://www.liveaquaria.com/cdn/shop/files/lg-green-leptoseris-040725-191.jpg?v=1767128885&width=360',
+                            name: 'LiveAquaria® CCGC Aquacultured Green Leptoseris Coral Frag',
+                            price: '₱145.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+
+                        }, pet14 = {
+                            image: 'https://www.liveaquaria.com/cdn/shop/files/lg-113996_1.jpg?v=1771033737&width=360',
+                            name: 'SYNCRAPOND 4.0 Pond Pump with Fountain &amp; Filter',
+                            price: '₱135.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+                        }, pet15 = {
+                            image: 'https://www.liveaquaria.com/cdn/shop/files/lg-115714-115715-115716-curved-ege-aquarium_f3b73878-0dda-4a3f-ac6b-186bbd26e26f.jpg?v=1768605075&width=360',
+                            name: 'LiveAquaria® Curved-Edge Aquarium',
+                            price: '₱210.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+
+                        }, pet16 = {
+                            image: 'https://www.liveaquaria.com/cdn/shop/files/lg-114470-scallops-8oz.jpg?v=1771033749&width=360',
+                            name: 'V2O Foods Scallops on the Half Shell Frozen Food',
+                            price: '₱295.00 PHP',
+                            color: 'bg-white',
+                            address: 'Add-to-cart'
+                        }],
+                    reps: false,
+
+                }
+
+            },
+            methods: {
+                showFish() {
+                    this.fish = true;
+                    this.cat = false;
+                    this.hide = false;
+                    this.dog = false;
+                },
+                showCat() {
+                    this.meow = true;
+                    this.fish = false;
+                    this.hide = false;
+                    this.dog = false;
+                },
+                showDog() {
+                    this.woof = true;
+                    this.meow = false;
+                    this.fish = false;
+                    this.hide = false;
+                },
+                showBird() {
+                    this.twik = true;
+                    this.woof = false;
+                    this.meow = false;
+                    this.fish = false;
+                    this.hide = false;
+                },
+                showRep() {
+                    this.reps = true;
+                    this.twik = false;
+                    this.woof = false;
+                    this.meow = false;
+                    this.fish = false;
+                    this.hide = false;
+                },
+                showHome() {
+                    this.hide = true;
+                    this.reps = false;
+                    this.twik = false;
+                    this.woof = false;
+                    this.meow = false;
+                    this.fish = false;
+                },
+
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>
